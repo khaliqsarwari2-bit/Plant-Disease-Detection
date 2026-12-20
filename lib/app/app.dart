@@ -57,7 +57,7 @@ class FarmAssistRoot extends StatelessWidget {
           theme: AppTheme.light,
           home: const StartupGate(),
         ),
-      ),gitgit
+      ),
     );
   }
 }
