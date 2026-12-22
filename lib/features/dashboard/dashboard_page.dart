@@ -7,9 +7,12 @@ import '../activities/presentation/activity_pages.dart';
 import '../news/news_page.dart';
 import '../statistics/statistics_page.dart';
 import '../chat/presentation/chat_page.dart';
+import 'package:animated_notch_bottom_bar/animated_notch_bottom_bar/animated_notch_bottom_bar.dart';
 
 class DashboardPage extends StatelessWidget {
-  const DashboardPage({super.key});
+  const DashboardPage({super.key, this.controller});
+
+  final NotchBottomBarController? controller;
   @override
   Widget build(BuildContext context) => SafeArea(
           child: CustomScrollView(slivers: [

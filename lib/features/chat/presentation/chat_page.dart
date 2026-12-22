@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lottie/lottie.dart';
 import 'chat_cubit.dart';
 
 class ChatPage extends StatefulWidget {
@@ -52,9 +53,11 @@ class _ChatPageState extends State<ChatPage> {
                     padding: const EdgeInsets.all(28),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
-                      children: const [
-                        Icon(Icons.agriculture,
-                            size: 58, color: Color(0xFF12B981)),
+                      children: [
+                        Lottie.asset('lottie/farmer_man.lottie',
+                            height: 300, width: 300),
+                        // Icon(Icons.agriculture,
+                        //     size: 58, color: Color(0xFF12B981)),
                         SizedBox(height: 16),
                         Text('Your agricultural assistant',
                             style: TextStyle(

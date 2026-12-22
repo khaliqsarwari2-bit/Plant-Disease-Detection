@@ -49,8 +49,12 @@ class _AuthPageState extends State<AuthPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        const Icon(Icons.eco,
-                            size: 64, color: Color(0xFF12B981)),
+                        Center(
+                            child: CircleAvatar(
+                                radius: 81,
+                                backgroundColor: Colors.white,
+                                backgroundImage:
+                                    AssetImage('images/avatar.png'))),
                         const SizedBox(height: 12),
                         Text(
                           'Farmer',
@@ -66,7 +70,7 @@ class _AuthPageState extends State<AuthPage> {
                         const SizedBox(height: 8),
                         Text(
                           _register
-                              ? 'Create your farm account'
+                              ? 'Create your Farmer account'
                               : 'Welcome back',
                           textAlign: TextAlign.center,
                         ),
@@ -152,7 +156,7 @@ class _AuthPageState extends State<AuthPage> {
                               setState(() => _register = !_register),
                           child: Text(_register
                               ? 'Already have an account? Sign in'
-                              : 'New to FarmAssist? Create account'),
+                              : 'New to Farmer? Create account'),
                         ),
                       ],
                     ),

@@ -23,12 +23,11 @@ class ProfilePage extends StatelessWidget {
                         fontWeight: FontWeight.bold,
                         color: AppConstants.ink)),
                 const SizedBox(height: 42),
-                const Center(
+                Center(
                     child: CircleAvatar(
                         radius: 76,
                         backgroundColor: Colors.white,
-                        child: Icon(Icons.person_outline,
-                            size: 76, color: AppConstants.ink))),
+                        backgroundImage: AssetImage('images/avatar.png'))),
                 const SizedBox(height: 30),
                 const Text('Name',
                     style:
@@ -37,7 +36,7 @@ class ProfilePage extends StatelessWidget {
                 _ProfileValue(
                     icon: Icons.account_circle,
                     value: (displayName == null || displayName.isEmpty)
-                        ? 'FarmAssist User'
+                        ? 'Farmer User'
                         : displayName),
                 const SizedBox(height: 22),
                 const Text('Email',

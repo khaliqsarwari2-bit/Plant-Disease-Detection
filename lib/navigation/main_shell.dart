@@ -1,4 +1,8 @@
+import 'dart:developer';
+
+import 'package:animated_notch_bottom_bar/animated_notch_bottom_bar/animated_notch_bottom_bar.dart';
 import 'package:flutter/material.dart';
+
 import '../features/dashboard/dashboard_page.dart';
 import '../features/disease/disease_page.dart';
 import '../features/monitor/monitor_page.dart';
@@ -6,45 +10,90 @@ import '../features/profile/profile_page.dart';
 
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
+
   @override
   State<MainShell> createState() => _MainShellState();
 }
 
 class _MainShellState extends State<MainShell> {
-  int _index = 0;
-  final _pages = const [
-    DashboardPage(),
-    MonitorPage(),
-    DiseasePage(),
-    ProfilePage()
-  ];
+  final PageController _pageController = PageController(initialPage: 0);
+  final NotchBottomBarController _controller =
+      NotchBottomBarController(index: 0);
+
+  static const int maxCount = 4;
+
   @override
-  Widget build(BuildContext context) => Scaffold(
-        body: IndexedStack(index: _index, children: _pages),
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: _index,
-          onDestinationSelected: (value) => setState(() => _index = value),
-          backgroundColor: Colors.white,
-          indicatorColor: const Color(0xFFE0F8E8),
-          height: 76,
-          destinations: const [
-            NavigationDestination(
-                icon: Icon(Icons.fact_check_outlined),
-                selectedIcon: Icon(Icons.fact_check, color: Colors.green),
-                label: 'Manage'),
-            NavigationDestination(
-                icon: Icon(Icons.sensors_outlined),
-                selectedIcon: Icon(Icons.sensors, color: Colors.green),
-                label: 'Monitor'),
-            NavigationDestination(
-                icon: Icon(Icons.document_scanner_outlined),
-                selectedIcon: Icon(Icons.document_scanner, color: Colors.green),
-                label: 'Detect'),
-            NavigationDestination(
-                icon: Icon(Icons.person_outline),
-                selectedIcon: Icon(Icons.person, color: Colors.green),
-                label: 'Me'),
-          ],
-        ),
-      );
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final List<Widget> bottomBarPages = [
+      DashboardPage(controller: _controller),
+      const MonitorPage(),
+      const DiseasePage(),
+      const ProfilePage(),
+    ];
+
+    return Scaffold(
+      body: PageView(
+        controller: _pageController,
+        physics: const NeverScrollableScrollPhysics(),
+        children: bottomBarPages,
+      ),
+      extendBody: true,
+      bottomNavigationBar: bottomBarPages.length <= maxCount
+          ? AnimatedNotchBottomBar(
+              notchBottomBarController: _controller,
+              color: Colors.white,
+              showLabel: true,
+              textOverflow: TextOverflow.visible,
+              maxLine: 1,
+              shadowElevation: 5,
+              kBottomRadius: 28.0,
+              notchColor: Colors.black87,
+              removeMargins: false,
+              bottomBarWidth: 500,
+              showShadow: false,
+              durationInMilliSeconds: 300,
+              elevation: 1,
+              kIconSize: 24.0,
+              itemLabelStyle: const TextStyle(fontSize: 10),
+              bottomBarItems: const [
+                BottomBarItem(
+                  inActiveItem: Icon(Icons.fact_check_outlined,
+                      color: Colors.blueGrey),
+                  activeItem: Icon(Icons.fact_check, color: Colors.blueAccent),
+                  itemLabel: 'Manage',
+                ),
+                BottomBarItem(
+                  inActiveItem: Icon(Icons.sensors_outlined,
+                      color: Colors.blueGrey),
+                  activeItem: Icon(Icons.sensors, color: Colors.blueAccent),
+                  itemLabel: 'Monitor',
+                ),
+                BottomBarItem(
+                  inActiveItem: Icon(Icons.document_scanner_outlined,
+                      color: Colors.blueGrey),
+                  activeItem:
+                      Icon(Icons.document_scanner, color: Colors.blueAccent),
+                  itemLabel: 'Detect',
+                ),
+                BottomBarItem(
+                  inActiveItem: Icon(Icons.person_outline,
+                      color: Colors.blueGrey),
+                  activeItem: Icon(Icons.person, color: Colors.blueAccent),
+                  itemLabel: 'Me',
+                ),
+              ],
+              onTap: (index) {
+                log('current selected index $index');
+                _pageController.jumpToPage(index);
+              },
+            )
+          : null,
+    );
+  }
 }

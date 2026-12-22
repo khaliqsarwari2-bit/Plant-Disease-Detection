@@ -32,7 +32,7 @@ class _StartupGateState extends State<StartupGate> {
     final preferencesFuture = SharedPreferences.getInstance();
 
     // Keep Splash visible while its animation plays.
-    await Future.delayed(const Duration(milliseconds: 2200));
+    await Future.delayed(const Duration(milliseconds: 3500));
 
     final preferences = await preferencesFuture;
 

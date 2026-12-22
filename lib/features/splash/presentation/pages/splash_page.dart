@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
@@ -21,13 +22,13 @@ class _SplashPageState extends State<SplashPage>
     // Animation Controller
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 1800),
+      duration: const Duration(milliseconds: 1000),
     );
 
     // Scale Animation
     _scaleAnimation = Tween<double>(
       begin: 0.3,
-      end: 1.0,
+      end: 1.4,
     ).animate(
       CurvedAnimation(
         parent: _controller,
@@ -69,21 +70,9 @@ class _SplashPageState extends State<SplashPage>
             ScaleTransition(
               scale: _scaleAnimation,
               child: FadeTransition(
-                opacity: _fadeAnimation,
-                child: Container(
-                  width: 130,
-                  height: 130,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF2E7D32),
-                    borderRadius: BorderRadius.circular(35),
-                  ),
-                  child: const Icon(
-                    Icons.eco_rounded,
-                    size: 85,
-                    color: Colors.white,
-                  ),
-                ),
-              ),
+                  opacity: _fadeAnimation,
+                  child: Lottie.asset('lottie/splash.lottie',
+                      height: 130, width: 130)),
             ),
 
             const SizedBox(height: 30),
@@ -92,7 +81,7 @@ class _SplashPageState extends State<SplashPage>
             FadeTransition(
               opacity: _fadeAnimation,
               child: const Text(
-                'FarmAssist',
+                'Farmer',
                 style: TextStyle(
                   fontSize: 32,
                   fontWeight: FontWeight.bold,
