@@ -63,14 +63,14 @@ class _MainShellState extends State<MainShell> {
               itemLabelStyle: const TextStyle(fontSize: 10),
               bottomBarItems: const [
                 BottomBarItem(
-                  inActiveItem: Icon(Icons.fact_check_outlined,
-                      color: Colors.blueGrey),
+                  inActiveItem:
+                      Icon(Icons.fact_check_outlined, color: Colors.blueGrey),
                   activeItem: Icon(Icons.fact_check, color: Colors.blueAccent),
                   itemLabel: 'Manage',
                 ),
                 BottomBarItem(
-                  inActiveItem: Icon(Icons.sensors_outlined,
-                      color: Colors.blueGrey),
+                  inActiveItem:
+                      Icon(Icons.sensors_outlined, color: Colors.blueGrey),
                   activeItem: Icon(Icons.sensors, color: Colors.blueAccent),
                   itemLabel: 'Monitor',
                 ),
@@ -82,8 +82,8 @@ class _MainShellState extends State<MainShell> {
                   itemLabel: 'Detect',
                 ),
                 BottomBarItem(
-                  inActiveItem: Icon(Icons.person_outline,
-                      color: Colors.blueGrey),
+                  inActiveItem:
+                      Icon(Icons.person_outline, color: Colors.blueGrey),
                   activeItem: Icon(Icons.person, color: Colors.blueAccent),
                   itemLabel: 'Me',
                 ),

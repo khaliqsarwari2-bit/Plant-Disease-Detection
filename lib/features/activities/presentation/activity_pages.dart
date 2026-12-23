@@ -117,7 +117,7 @@ class _ActivityFormPageState extends State<ActivityFormPage> {
     await context.read<ActivityCubit>().add(record);
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Activity saved on this device.')));
+        const SnackBar(content: Text('Activity saved successfully.')));
     Navigator.pop(context);
   }
 
