@@ -24,7 +24,7 @@ CORS_ORIGINS = [
     origin.strip()
     for origin in os.getenv(
         "CORS_ORIGINS",
-        "http://localhost:3000,http://localhost:41111,http://localhost:38471,http://localhost:41951",
+        "http://localhost:3000,http://localhost:41111",
     ).split(",")
     if origin.strip()
 ]

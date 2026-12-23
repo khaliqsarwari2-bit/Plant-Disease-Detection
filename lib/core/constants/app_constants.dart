@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class AppConstants {
-  static const appName = 'FarmAssist';
+  static const appName = 'Farmer';
   static const brandGreen = Color(0xFF10C878);
   static const pageBackground = Color(0xFFF0F1F7);
   static const ink = Color(0xFF17272A);

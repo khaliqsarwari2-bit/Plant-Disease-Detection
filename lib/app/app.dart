@@ -20,7 +20,7 @@ class FarmAssistRoot extends StatelessWidget {
   Widget build(BuildContext context) {
     if (supabaseClient == null) {
       return MaterialApp(
-        title: 'Kesht Negar',
+        title: 'Farmer',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light,
         home: const _ConfigurationPage(),
@@ -67,7 +67,7 @@ class _ConfigurationPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: 'Kesht Negar setup',
+        title: 'Farmer setup',
         theme: AppTheme.light,
         home: Scaffold(
           body: Center(
