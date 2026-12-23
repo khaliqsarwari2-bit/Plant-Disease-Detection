@@ -1,37 +1,255 @@
-# FarmAssist — Restored UI + Authentication + AI Chat
+# 🌱 Farmer — Smart Agriculture & Plant Disease Detection
 
-This version restores the earlier FarmAssist interface (Manage, Monitor, Detect, Profile) and keeps the requested additions:
+**Farmer** is a smart agriculture application designed to help farmers manage agricultural activities, monitor farm information, and detect plant diseases using Artificial Intelligence.
 
-- Supabase email/password sign-in and registration pages.
-- Password reset flow.
-- FarmAssist AI chat page, opened from the Manage dashboard.
-- Original dashboard, planting/harvesting activity workflows, statistics, disease image picker, monitor, news and profile screens.
-- Profile displays the signed-in user's name/email and provides sign-out.
+The project combines a Flutter application, Supabase authentication, an AI-powered chatbot, and a FastAPI backend for plant disease detection.
 
-## Configure
+## ✨ Features
 
-1. Copy `.env.example` to `.env` (a placeholder `.env` is included so Flutter can bundle the asset).
-2. Set `SUPABASE_URL` to the project URL, for example `https://YOUR_PROJECT_REF.supabase.co`.
-3. Set `SUPABASE_ANON_KEY` to the Supabase anon/publishable key (`sb_publishable_...`). Do not put that key in the URL field. Never use a Supabase `service_role` key in Flutter.
-4. Configure the AI provider fields to enable the chatbot.
-5. Run:
+### 📱 Flutter Application
 
-```bash
-flutter create . --platforms=android,ios,web,linux
-flutter pub get
-flutter analyze
-flutter test
-flutter run -d linux
+- **Authentication:** Secure email/password registration and login using Supabase.
+- **Password Recovery:** Reset forgotten passwords.
+- **Dashboard:** Centralized farm management interface.
+- **Farm Management:** Manage planting and harvesting activities.
+- **Statistics:** View agricultural activity statistics.
+- **Plant Disease Detection:** Select and upload plant images for disease analysis.
+- **AI Chatbot:** Interact with an AI-powered agricultural assistant.
+- **Monitor:** Access farm monitoring features.
+- **News:** Agricultural news interface.
+- **User Profile:** View account information and sign out.
+
+### 🤖 AI & Backend
+
+- FastAPI-based REST API.
+- Deep Learning-based plant disease classification.
+- Image upload and prediction endpoints.
+- Disease information and metadata catalog.
+- Model health and readiness monitoring.
+- Integration with the Flutter application.
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Flutter | Cross-platform application |
+| Dart | Application development |
+| Supabase | Authentication and backend services |
+| Python | AI backend development |
+| FastAPI | REST API |
+| PyTorch | Deep Learning |
+| CNN | Plant disease classification |
+| OpenRouter | AI chatbot provider |
+| SharedPreferences | Local data storage |
+| Git & GitHub | Version control |
+
+## 📂 Project Structure
+
+```text
+farmer/
+│
+├── lib/
+│   ├── app/
+│   ├── core/
+│   ├── features/
+│   │   ├── activities/
+│   │   ├── auth/
+│   │   ├── chat/
+│   │   ├── dashboard/
+│   │   ├── disease/
+│   │   ├── monitor/
+│   │   ├── news/
+│   │   ├── profile/
+│   │   └── statistics/
+│   ├── navigation/
+│   └── services/
+│
+├── assets/
+│   └── images/
+│
+├── Backend/
+│   ├── app/
+│   ├── weights/
+│   ├── requirements.txt
+│   └── ...
+│
+├── .env.example
+├── .gitignore
+├── pubspec.yaml
+└── README.md
 ```
 
-## Important security note
+## 🚀 Getting Started
 
-A `.env` file included as a Flutter asset is bundled into the application and is not secret. The Supabase publishable key is intended for client use, with correct Row Level Security policies. A private AI provider API key must not be shipped in a Flutter Web/mobile/desktop client for production. For production, move AI requests behind a secured backend or Supabase Edge Function and keep the provider key there.
+### 1. Prerequisites
 
-## Email confirmation
+Install the following tools:
 
-If Supabase email confirmation is enabled, users must confirm their email before password sign-in. Configure SMTP for reliable delivery; the default Supabase email service has strict rate limits. Do not repeatedly submit sign-up requests while rate-limited.
+- Flutter SDK
+- Dart SDK
+- Python 3.10+
+- Git
+- Android Studio or VS Code
 
-## Current integration boundaries
+### 2. Clone the Repository
 
-The restored management/activity screens remain the earlier local prototype. The authentication is connected to Supabase, but activity records are still stored locally with SharedPreferences. Weather, live IoT telemetry, news feeds, and actual disease inference are not live integrations in this version. The AI chat requires valid provider configuration.
+```bash
+git clone https://github.com/khaliqsarwari2-bit/Plant-Disease-Detection.git
+cd farmer
+```
+
+### 3. Configure Environment Variables
+
+Copy the example environment file:
+
+```bash
+cp .env.example .env
+```
+
+Configure the required variables:
+
+```env
+SUPABASE_URL=your_supabase_project_url
+SUPABASE_ANON_KEY=your_supabase_publishable_key
+
+OPENROUTER_API_KEY=your_api_key
+OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
+OPENROUTER_MODEL=your_model
+
+PLANT_DISEASE_API_BASE_URL=http://127.0.0.1:8000/
+```
+
+**Important:** Never commit your actual `.env` file or private API keys to GitHub.
+
+### 4. Install Flutter Dependencies
+
+```bash
+flutter pub get
+```
+
+### 5. Run the Flutter Application
+
+```bash
+flutter run
+```
+
+## 🧠 Plant Disease Detection Backend
+
+The backend provides REST API services for plant disease prediction.
+
+### Backend Requirements
+
+- Python 3.10+
+- FastAPI
+- PyTorch
+- Uvicorn
+- Original trained model weights
+
+### 1. Navigate to Backend
+
+```bash
+cd Backend
+```
+
+### 2. Create Virtual Environment
+
+```bash
+python3 -m venv .venv
+
+source .venv/bin/activate
+```
+
+### 3. Install Dependencies
+
+```bash
+pip install --upgrade pip
+
+pip install -r requirements.txt
+```
+
+### 4. Configure Model Weights
+
+Place the trained model file in the expected location:
+
+```text
+Backend/
+└── weights/
+    └── plant_disease_model_1_latest.pt
+```
+
+The model weights are required for inference.
+
+### 5. Start FastAPI Server
+
+```bash
+uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+```
+
+### 6. API Documentation
+
+Once the backend is running, access:
+
+| Service | URL |
+|---|---|
+| Swagger UI | http://127.0.0.1:8000/docs |
+| OpenAPI | http://127.0.0.1:8000/openapi.json |
+| Health Check | http://127.0.0.1:8000/api/v1/health |
+
+### API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | API information |
+| GET | `/api/v1/health` | Backend and model status |
+| POST | `/api/v1/predict` | Predict plant disease |
+| GET | `/api/v1/diseases` | List supported diseases |
+| GET | `/api/v1/diseases/{disease_id}` | Get disease information |
+
+**Supported image formats:** JPEG, PNG, WEBP.
+
+**Maximum image size:** 10 MB.
+
+## 🔐 Security
+
+- Supabase publishable keys are intended for client-side use.
+- Never expose Supabase service role keys.
+- Never commit `.env` files.
+- Private AI provider API keys should be stored on a secure backend in production.
+- Apply appropriate Supabase Row Level Security (RLS) policies.
+
+## ⚠️ Current Project Limitations
+
+This version is an evolving project. Some features are currently implemented as local prototypes.
+
+- Farm activities use local SharedPreferences storage.
+- Weather and IoT monitoring are not connected to live hardware.
+- News screens are not yet connected to a live news service.
+- AI chatbot functionality requires valid provider configuration.
+- Plant disease predictions depend on the trained model and should be validated using independent real-world images.
+
+AI predictions should be treated as decision-support information, not definitive agricultural diagnoses.
+
+## 🔮 Future Improvements
+
+- Real-time weather integration.
+- IoT-based farm monitoring.
+- Cloud database for agricultural records.
+- Improved plant disease detection models.
+- Multilingual support.
+- Advanced agricultural analytics.
+- Personalized AI recommendations.
+- Production-ready deployment.
+
+## 👨‍💻 Developer
+
+**Abdolkhalik Sarwari**
+
+Computer Science Student | Flutter Developer | Aspiring AI Engineer
+
+## 📄 License
+
+This project is currently developed for educational and practical purposes. A formal open-source license can be added in a future release.
+
+---
+
+**Farmer — Smart Agriculture, Better Future.** 🌱
