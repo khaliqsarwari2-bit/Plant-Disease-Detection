@@ -1,3 +1,5 @@
+import '../features/weather/data/weather_repository.dart';
+import '../features/weather/presentation/weather_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -34,6 +36,9 @@ class FarmAssistRoot extends StatelessWidget {
         RepositoryProvider<AuthRepository>(
           create: (_) => AuthRepository(supabaseClient!),
         ),
+        RepositoryProvider<WeatherRepository>(
+          create: (_) => WeatherRepository(),
+        ),
         RepositoryProvider<AiChatRepository>(
           create: (_) => AiChatRepository(
             baseUrl: AppConfig.aiApiBaseUrl,
@@ -48,6 +53,11 @@ class FarmAssistRoot extends StatelessWidget {
         providers: [
           BlocProvider<AuthCubit>(
             create: (context) => AuthCubit(context.read<AuthRepository>()),
+          ),
+          BlocProvider<WeatherCubit>(
+            create: (context) => WeatherCubit(
+              context.read<WeatherRepository>(),
+            ),
           ),
           BlocProvider<ChatCubit>(
             create: (context) => ChatCubit(context.read<AiChatRepository>()),
