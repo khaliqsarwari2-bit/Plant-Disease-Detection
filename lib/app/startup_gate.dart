@@ -4,7 +4,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../features/auth/presentation/auth_cubit.dart';
 import '../features/auth/presentation/auth_page.dart';
-import '../features/dashboard/dashboard_page.dart';
 import '../features/splash/presentation/pages/splash_page.dart';
 import '../features/onboarding/presentation/pages/onboarding_page.dart';
 import '../navigation/main_shell.dart';
