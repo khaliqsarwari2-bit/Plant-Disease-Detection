@@ -101,7 +101,7 @@ class _ChatPageState extends State<ChatPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'FarmAssist AI',
+                  'Farmer AI Assistens',
                   style: TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.bold,
@@ -322,7 +322,7 @@ class _ChatPageState extends State<ChatPage> {
                     decoration: InputDecoration(
                       hintText: state.isSending
                           ? 'Please wait...'
-                          : 'Ask FarmAssist...',
+                          : 'Ask Farmer Assistens...',
                       filled: true,
                       fillColor: Theme.of(context)
                           .colorScheme

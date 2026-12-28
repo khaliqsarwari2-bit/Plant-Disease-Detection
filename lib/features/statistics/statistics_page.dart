@@ -19,7 +19,7 @@ class StatisticsPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Farm Statistics'),
-        backgroundColor: const Color(0xFF12B981).withValues(alpha: 0.12),
+        backgroundColor: const Color(0xFF12B981),
       ),
       body: BlocBuilder<ActivityCubit, ActivityState>(
         builder: (context, state) {

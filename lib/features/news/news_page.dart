@@ -35,9 +35,8 @@ class _NewsPageState extends State<NewsPage> {
   }
 
   void _loadNews({String? query}) {
-    final searchQuery = query ??
-        _categories[_selectedCategory] ??
-        'agriculture OR farming';
+    final searchQuery =
+        query ?? _categories[_selectedCategory] ?? 'agriculture OR farming';
 
     setState(() {
       _newsFuture = _repository.getNews(query: searchQuery);
@@ -65,8 +64,7 @@ class _NewsPageState extends State<NewsPage> {
 
     final uri = Uri.tryParse(url);
 
-    if (uri == null ||
-        (uri.scheme != 'https' && uri.scheme != 'http')) {
+    if (uri == null || (uri.scheme != 'https' && uri.scheme != 'http')) {
       return;
     }
 
@@ -104,7 +102,7 @@ class _NewsPageState extends State<NewsPage> {
           'Agriculture News',
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
-        backgroundColor: Colors.white,
+        backgroundColor: const Color(0xFF12B981),
         surfaceTintColor: Colors.transparent,
         actions: [
           IconButton(
@@ -141,7 +139,6 @@ class _NewsPageState extends State<NewsPage> {
                 ),
               ),
             ),
-
             SizedBox(
               height: 48,
               child: ListView(
@@ -174,15 +171,12 @@ class _NewsPageState extends State<NewsPage> {
                 }).toList(),
               ),
             ),
-
             const SizedBox(height: 12),
-
             Expanded(
               child: FutureBuilder<List<NewsArticle>>(
                 future: _newsFuture,
                 builder: (context, snapshot) {
-                  if (snapshot.connectionState ==
-                      ConnectionState.waiting) {
+                  if (snapshot.connectionState == ConnectionState.waiting) {
                     return const Center(
                       child: CircularProgressIndicator(
                         color: green,
@@ -208,7 +202,10 @@ class _NewsPageState extends State<NewsPage> {
                     },
                     child: ListView.builder(
                       padding: const EdgeInsets.fromLTRB(
-                        16, 4, 16, 24,
+                        16,
+                        4,
+                        16,
+                        24,
                       ),
                       itemCount: articles.length,
                       itemBuilder: (context, index) {
