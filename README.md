@@ -274,7 +274,7 @@ AI-generated predictions are decision-support information and should not be cons
 
 ## 👨‍💻 Developer
 
-**Abdolkhalik Sarwari**
+**Abdolkhaliq Sarwari**
 
 Computer Science Student | Flutter Developer | Aspiring AI Engineer
 

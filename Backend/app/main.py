@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api.routes import health, prediction
 from app.core.config import CORS_ORIGINS
 from app.services.predictor import PlantDiseasePredictor
-
+from app.api.routes import news
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -38,7 +38,7 @@ app.add_middleware(
 
 app.include_router(health.router, prefix="/api/v1")
 app.include_router(prediction.router, prefix="/api/v1")
-
+app.include_router(news.router, prefix="/api/v1")
 
 @app.get("/", tags=["System"])
 def root():

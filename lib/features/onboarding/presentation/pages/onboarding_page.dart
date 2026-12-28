@@ -1,3 +1,4 @@
+import 'package:farmer/features/onboarding/presentation/pages/model/onboarding_content.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 
@@ -20,24 +21,24 @@ class _OnboardingPageState extends State<OnboardingPage> {
   bool _isFinishing = false;
 
   // NOTE: `final`, not `const`, because Lottie.asset() is not a const expression.
-  static final List<_OnboardingContent> _pages = [
-    _OnboardingContent(
+  static final List<OnboardingContent> _pages = [
+    OnboardingContent(
       animation:
-          Lottie.asset('lottie/farmer_man.lottie', height: 300, width: 300),
+          Lottie.asset('assets/lottie/farmer_man.lottie', height: 300, width: 300),
       title: 'Manage Your Farm',
       description:
           'Manage your farm, crops, activities and agricultural resources in one place.',
     ),
-    _OnboardingContent(
+    OnboardingContent(
       animation:
-          Lottie.asset('lottie/Plant_Scanning.lottie', height: 300, width: 300),
+          Lottie.asset('assets/lottie/Plant_Scanning.lottie', height: 300, width: 300),
       title: 'Detect Plant Diseases',
       description:
           'Use artificial intelligence to identify plant diseases and get helpful insights.',
     ),
-    _OnboardingContent(
+    OnboardingContent(
       animation:
-          Lottie.asset('lottie/Eye_blinking.lottie', height: 300, width: 300),
+          Lottie.asset('assets/lottie/Eye_blinking.lottie', height: 300, width: 300),
       title: 'Your Smart Assistant',
       description:
           'Get agricultural guidance, AI assistance and useful information whenever you need it.',
@@ -266,16 +267,4 @@ class _OnboardingPageState extends State<OnboardingPage> {
       ),
     );
   }
-}
-
-class _OnboardingContent {
-  const _OnboardingContent({
-    required this.animation,
-    required this.title,
-    required this.description,
-  });
-
-  final Widget animation; // was `final Lottie animaion;`
-  final String title;
-  final String description;
 }

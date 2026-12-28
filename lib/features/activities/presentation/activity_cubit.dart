@@ -29,7 +29,8 @@ class ActivityCubit extends Cubit<ActivityState> {
   String? _activeUserId;
   int _loadVersion = 0;
 
-  ActivityCubit(this.repository, this.client) : super(const ActivityState()) {
+  ActivityCubit(this.repository, this.client)
+      : super(const ActivityState()) {
     final user = client.auth.currentUser;
 
     if (user != null) {

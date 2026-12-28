@@ -25,8 +25,8 @@ class LocalActivityRepository implements ActivityRepository {
     try {
       final decoded = jsonDecode(raw) as List<dynamic>;
       return decoded
-          .map((e) =>
-              ActivityRecord.fromJson(Map<String, dynamic>.from(e as Map)))
+          .map((e) => ActivityRecord.fromJson(
+              Map<String, dynamic>.from(e as Map)))
           .toList()
         ..sort((a, b) => b.date.compareTo(a.date));
     } catch (_) {

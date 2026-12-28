@@ -2,6 +2,9 @@ allprojects {
     repositories {
         google()
         mavenCentral()
+        maven(url = "https://mirror-flutter.runflare.com")
+        maven(url = "https://maven.aliyun.com/repository/google")
+        maven(url = "https://mirrors.cloud.tencent.com/nexus/repository/maven-public")
     }
 }
 
@@ -21,4 +24,11 @@ subprojects {
 
 tasks.register<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)
+}
+subprojects {
+    plugins.withId("com.android.library") {
+        extensions.configure<com.android.build.gradle.LibraryExtension> {
+            buildToolsVersion = "36.0.0"
+        }
+    }
 }

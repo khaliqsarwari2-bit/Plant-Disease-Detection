@@ -4,18 +4,18 @@ pluginManagement {
         file("local.properties").inputStream().use {
             properties.load(it)
         }
-        requireNotNull(properties.getProperty("flutter.sdk")) {
-            "flutter.sdk not set in local.properties"
-        }
+        requireNotNull(properties.getProperty("flutter.sdk"))
     }
 
     includeBuild("$flutterSdkPath/packages/flutter_tools/gradle")
 
     repositories {
+        maven(url = "https://maven.aliyun.com/repository/google")
+        maven(url = "https://mirrors.cloud.tencent.com/nexus/repository/maven-public")
+        maven(url = "https://mirror-flutter.runflare.com")
         google()
         mavenCentral()
         gradlePluginPortal()
-        maven(url = "https://maven.tarazerp.ir")
     }
 }
 
@@ -27,9 +27,11 @@ plugins {
 
 dependencyResolutionManagement {
     repositories {
+        maven(url = "https://maven.aliyun.com/repository/google")
+        maven(url = "https://mirrors.cloud.tencent.com/nexus/repository/maven-public")
+        maven(url = "https://mirror-flutter.runflare.com")
         google()
         mavenCentral()
-        maven(url = "https://maven.tarazerp.ir")
     }
 }
 

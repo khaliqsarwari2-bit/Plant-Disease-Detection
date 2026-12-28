@@ -13,6 +13,8 @@ import '../features/chat/data/ai_chat_repository.dart';
 import '../features/chat/presentation/chat_cubit.dart';
 import '../features/activities/data/activity_repository.dart';
 import '../features/activities/presentation/activity_cubit.dart';
+import '../features/activities/data/activity_repository.dart';
+import '../features/activities/presentation/activity_cubit.dart';
 // import '../navigation/main_shell.dart';
 import '../app/startup_gate.dart';
 
@@ -61,6 +63,12 @@ class FarmAssistRoot extends StatelessWidget {
           ),
           BlocProvider<ChatCubit>(
             create: (context) => ChatCubit(context.read<AiChatRepository>()),
+          ),
+          BlocProvider<ActivityCubit>(
+            create: (_) => ActivityCubit(
+              SupabaseActivityRepository(supabaseClient!),
+              supabaseClient!,
+            ),
           ),
           BlocProvider<ActivityCubit>(
             create: (_) => ActivityCubit(

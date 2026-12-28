@@ -71,7 +71,7 @@ class _SplashPageState extends State<SplashPage>
               scale: _scaleAnimation,
               child: FadeTransition(
                   opacity: _fadeAnimation,
-                  child: Lottie.asset('lottie/splash.lottie',
+                  child: Lottie.asset('assets/lottie/splash.lottie',
                       height: 130, width: 130)),
             ),
 
